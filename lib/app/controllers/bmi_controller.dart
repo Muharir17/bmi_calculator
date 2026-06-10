@@ -54,4 +54,29 @@ class BmiController extends GetxController {
           'BMI kamu termasuk kategori obesitas. Sangat disarankan untuk berkonsultasi dengan dokter atau ahli gizi.';
     }
 
+    bmiResult.value = double.parse(bmi.toStringAsFixed(1));
+    bmiCategory.value = category;
+    bmiDescription.value = description;
+
+    lastResult = BmiModel(
+      height: height,
+      weight: weight,
+      bmi: bmiResult.value,
+      category: category,
+      description: description,
+    );
+
+    Get.toNamed(AppRoutes.result);
+}
+
+    void reset() {
+      heightController.clear();
+      weightController.clear();
+      bmiResult.value = 0.0;
+      bmiCategory.value = '';
+      bmiDescription.value = '';
+      lastResult = null;
+      Get.back();
+  }
+
 }
