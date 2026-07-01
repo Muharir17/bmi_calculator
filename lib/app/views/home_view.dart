@@ -74,4 +74,98 @@ class HomeView extends GetView<BmiController> {
       ],
     );
   }
+
+  Widget _buildInputCard() {
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.06),
+            blurRadius: 20,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Input Data Tubuh',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF1A1A2E),
+            ),
+          ),
+          const SizedBox(height: 20),
+          _buildTextField(
+            controller: controller.heightController,
+            label: 'Tinggi Badan',
+            hint: 'Contoh: 170',
+            suffix: 'cm',
+            icon: Icons.height_rounded,
+          ),
+
+          const SizedBox(height: 16),
+          _buildTextField(
+            controller: controller.weightController,
+            label: 'Berat Badan',
+            hint: 'Contoh: 65',
+            suffix: 'kg',
+            icon: Icons.fitness_center_rounded,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buidTextField({
+    required TextEditingController controller,
+    required String label,
+    required String hint,
+    required String suffix,
+    required IconData icon,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+            color: Color(0xFF4A4A6A),
+          ),
+        ),
+        const SizedBox(height: 8),
+
+        TextField(
+          controller: controller,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          decoration: InputDecoration(
+            hintText: hint,
+            prefixIcon: Icon(icon, color: const Color(0xFF6C63FF), size: 22),
+            suffixText: suffix,
+            suffixStyle: const TextStyle(
+                color: Color(0xFF6C63FF), fontWeight: FontWeight.w700),
+            filled: true,
+            fillColor: const Color(0xFFF5F6FA),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14),
+              borderSide: BorderSide.none,
+            ),
+
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14),
+              borderSide:
+                  const BorderSide(color: Color(0xFF6C63FF), width: 2),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }
