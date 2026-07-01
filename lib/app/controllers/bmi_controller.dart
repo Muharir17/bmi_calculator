@@ -1,4 +1,5 @@
 import 'package:bmi_calculator2/app/models/bmi_models.dart';
+import 'package:bmi_calculator2/app/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

@@ -1,3 +1,5 @@
+import 'package:bmi_calculator2/app/bindings/bmi_binding.dart';
+
 import 'app_routes.dart';
 import 'package:get/get.dart';
 
