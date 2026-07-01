@@ -79,4 +79,11 @@ class BmiController extends GetxController {
       Get.back();
   }
 
+  @override
+  void onClose() {
+    heightController.dispose();
+    weightController.dispose();
+    super.onClose();
+  }
+
 }
