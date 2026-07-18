@@ -75,7 +75,7 @@ class HomeView extends GetView<BmiController> {
     );
   }
 
-  Widget _buildInputCard() {
+  Widget _buildInputCard(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
@@ -122,7 +122,7 @@ class HomeView extends GetView<BmiController> {
     );
   }
 
-  Widget _buidTextField({
+  Widget _buildTextField({
     required TextEditingController controller,
     required String label,
     required String hint,
@@ -150,7 +150,9 @@ class HomeView extends GetView<BmiController> {
             prefixIcon: Icon(icon, color: const Color(0xFF6C63FF), size: 22),
             suffixText: suffix,
             suffixStyle: const TextStyle(
-                color: Color(0xFF6C63FF), fontWeight: FontWeight.w700),
+              color: Color(0xFF6C63FF),
+              fontWeight: FontWeight.w700,
+            ),
             filled: true,
             fillColor: const Color(0xFFF5F6FA),
             border: OutlineInputBorder(
@@ -160,12 +162,105 @@ class HomeView extends GetView<BmiController> {
 
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide:
-                  const BorderSide(color: Color(0xFF6C63FF), width: 2),
+              borderSide: const BorderSide(color: Color(0xFF6C63FF), width: 2),
             ),
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildCalculateButton() {
+    return ElevatedButton(
+      onPressed: controller.calculateBmi,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: const Color(0xFF6C63FF),
+        foregroundColor: Colors.white,
+        padding: const EdgeInsets.symmetric(vertical: 18),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        elevation: 0,
+      ),
+      child: const Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.calculate_rounded, size: 22),
+          SizedBox(width: 10),
+          Text(
+            'Hitung BMI',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBmiTable() {
+    return Container(
+      padding: EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.06),
+            blurRadius: 20,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Tabel Kategori BMI',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF1A1A2E),
+            ),
+          ),
+          SizedBox(height: 14),
+          _bmiRow('< 18.5', 'Kurus (Underweight)', const Color(0xFF3B82F6)),
+          _bmiRow('18.5 - 24.9', 'Normal', const Color(0xFF22C55E)),
+          _bmiRow('25.0 - 29.9', 'Gemuk (Overweight)', const Color(0xFFF59E0B)),
+          _bmiRow('>= 30', 'Obesitas', const Color(0xFFEF4444)),
+          // TODO: Add table content here
+        ],
+      ),
+    );
+  }
+
+  Widget _bmiRow(String range, String label, Color color) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: Row(
+        children: [
+          Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          SizedBox(
+            width: 110,
+            child: Text(
+              range,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF4A4A6A),
+              ),
+            ),
+          ),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF1A1A2E),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

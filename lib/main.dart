@@ -1,4 +1,7 @@
+import 'package:bmi_calculator2/app/routes/app_pages.dart';
+import 'package:bmi_calculator2/app/routes/app_routes.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_navigation/src/root/get_material_app.dart';
 
 void main() {
   runApp(const MainApp());
@@ -9,13 +12,11 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: true,
-      home: Scaffold(
-        body: Center(
-          child: Image.network('https://placecats.com/300/200', fit: BoxFit.cover),
-        ),
-      ),
+    return GetMaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'BMI Calculator',
+      initialRoute: AppRoutes.home,
+      getPages: AppPages.pages,
     );
   }
 }
